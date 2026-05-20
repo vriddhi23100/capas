@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+__pycache__/
+*.pyc
+.venv/
+ml-service/data/lstm.pt
+ml-service/data/rf_spike.joblib
+.DS_Store

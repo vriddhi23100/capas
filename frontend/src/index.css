@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .metric-tile {
+    @apply bg-tile rounded-card p-4;
+  }
+
+  .flat-card {
+    @apply bg-surface rounded-card;
+  }
+
+  .label-upper {
+    @apply text-[0.7rem] uppercase tracking-label text-muted font-medium;
+  }
+
+  .headline {
+    @apply text-3xl md:text-[2rem] font-bold text-text-primary leading-tight;
+  }
+}
+
+/* Live pulse */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.live-dot {
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+/* Pod warming */
+@keyframes rotate-dash {
+  to { transform: rotate(360deg); }
+}
+.pod-warming {
+  border: 2px dashed #f5a623;
+  animation: rotate-dash 2s linear infinite;
+}
+
+@keyframes standby-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.pod-standby {
+  animation: standby-pulse 2.5s ease-in-out infinite;
+}
+
+/* Black swan flash */
+@keyframes swan-flash {
+  0% { opacity: 0; }
+  30% { opacity: 0.12; }
+  100% { opacity: 0; }
+}
+.swan-flash-overlay {
+  animation: swan-flash 600ms ease-out forwards;
+  background: #e50914;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #2a2a2a;
+}
+
+input[type='range'] {
+  accent-color: #e50914;
+}
+
+input[type='checkbox'] {
+  accent-color: #e50914;
+}
